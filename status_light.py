@@ -4,7 +4,7 @@ from pathlib import Path
 from PyQt5.QtWidgets import (QApplication, QWidget, QHBoxLayout, QVBoxLayout, QLabel,
                               QSystemTrayIcon, QMenu, QAction, QGraphicsDropShadowEffect,
                               QSlider, QPushButton, QCheckBox)
-from PyQt5.QtCore import Qt, QFileSystemWatcher
+from PyQt5.QtCore import Qt, QFileSystemWatcher, QTimer
 from PyQt5.QtGui import QColor, QPainter, QBrush, QRadialGradient
 
 BASE_DIR = Path.home() / ".ai-status-light"
@@ -223,6 +223,11 @@ class StatusPanel(QWidget):
         self.watcher = QFileSystemWatcher([str(STATUS_DIR)])
         self.watcher.directoryChanged.connect(self.scan)
         self.watcher.fileChanged.connect(self.scan)
+
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.scan)
+        self.timer.start(1000)
+
         self.scan()
 
     def init_ui(self):
