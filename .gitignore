@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.idea/
+build/
+dist/
+*.spec
+*.exe
+config.json
+status/
+debug.log
+.ai-status-light/
